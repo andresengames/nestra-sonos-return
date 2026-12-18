@@ -1,0 +1,16 @@
+<!doctype html><html lang="no"><meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Nestra · Sonos</title>
+<style>body{background:#101715;color:#ecfff7;max-width:26rem;margin:12vh auto;padding:20px;font:17px/1.5 system-ui}button{background:#b2e4ce;color:#11251d;padding:16px;border:0;border-radius:16px;font:inherit}</style>
+<h1>nestra. · Sonos</h1><p id="msg">Ingen godkjent tilkobling. Gå tilbake til Nestra og prøv igjen.</p>
+<button hidden>Kopier engangskode</button>
+<script>
+const params=new URLSearchParams(location.search),state=params.get('state'),code=params.get('code')
+history.replaceState(null,'',location.pathname)
+if(code&&/^[a-f0-9]{64}$/.test(state)){
+ const button=document.querySelector('button'),msg=document.getElementById('msg')
+ msg.textContent='Kopier koden og lim den kun inn i Musikk-fanen i Nestra. Den gir tilgang til Sonos. Ikke del den i chat.'
+ button.hidden=false
+ button.onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify({code,state}));button.textContent='Kopiert · Gå tilbake til Nestra'}catch{msg.textContent='Gi nettleseren tilgang til å kopiere, og prøv igjen.'}}
+}
+</script></html>
